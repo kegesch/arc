@@ -17,11 +17,23 @@ This means:
 
 ### Workflow
 
-0. **Read first.** Run `arc query "<area>"` and `arc context <neighbor-id>` before creating — avoid duplicating an existing R, D, or A.
-1. Before implementing a feature, ensure there is a requirement for it.
-2. Before making a design choice, add a decision linked to the relevant requirements. If a decision already exists for the same design area, **supersede it** (`arc link <new-D> <old-D> --type=supersedes`) rather than adding a parallel D — rework, don't duplicate.
-3. If you're assuming something, record it as an assumption.
-4. After implementation, check that the graph is healthy: `arc check`
+1. **Before implementing a feature**, first identify whether the request is a new stakeholder workflow, a new system capability/constraint, or only a refinement of existing behavior.
+2. **Use cases model workflows**. Create or update a use case when the request adds or changes a stakeholder flow.
+3. **Requirements model capabilities and constraints**. Create a new requirement only when the request introduces a new system capability, business rule, or cross-cutting quality policy with its own lifecycle.
+4. **Prefer refining existing artifacts**. If the request only adds acceptance detail, verification depth, error handling, e2e coverage, or another quality refinement for an existing feature, update the existing use case and/or requirement instead of creating a new requirement.
+5. **Before making a design choice**, add a decision linked to what drives it: `arc add decision "title" --driven-by=R-001,A-001`
+6. **If you're assuming something**, record it: `arc add assumption "description"`
+7. **After implementation**, run `arc check` to verify graph health
+8. **Always set `driven_by`** on decisions — decisions without backing are orphans
+
+### Modeling Policy
+
+- A new prompt is **not** sufficient reason to create a new requirement.
+- Feature work should usually be represented as **use case + supporting requirement(s)**.
+- General quality concerns belong in a smaller set of reusable cross-cutting requirements.
+- Feature-specific quality refinements usually belong in the **acceptance criteria or description of an existing use case/requirement**.
+- Tests are normally **evidence** that a requirement is satisfied, not a standalone requirement, unless the testing rule itself is a reusable governance policy.
+
 
 ### R vs D — a quick decision aid
 
